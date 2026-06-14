@@ -1,0 +1,32 @@
+import { ProductGallery } from "./product-gallery";
+import { ProductGalleryShell } from "./product-gallery-shell";
+import { getGalleryImages, resolveSelectedVariantId, type Product } from "./gallery-utils";
+
+interface VariantGalleryDynamicProps {
+	product: Product;
+	searchParams: Promise<{ variant?: string }>;
+}
+
+/**
+ * Dynamic gallery island for PDP.
+ *
+ * Reads searchParams in an isolated Suspense boundary so the product shell
+ * (h1, attributes, JSON-LD) can stay in the static prerender cache.
+ */
+export async function VariantGalleryDynamic({ product, searchParams }: VariantGalleryDynamicProps) {
+	const { variant: variantParam } = await searchParams;
+	const variants = product.variants ?? [];
+	const selectedVariantId = resolveSelectedVariantId(product, variantParam);
+	const selectedVariant = variants.find((v) => v.id === selectedVariantId);
+	const images = getGalleryImages(product, selectedVariant);
+
+	return <ProductGallery images={images} productName={product.name} />;
+}
+
+export function GallerySkeleton() {
+	return (
+		<ProductGalleryShell imageCount={1} showChrome={false}>
+			<div className="relative aspect-[4/5] w-full animate-pulse rounded-lg bg-muted" />
+		</ProductGalleryShell>
+	);
+}

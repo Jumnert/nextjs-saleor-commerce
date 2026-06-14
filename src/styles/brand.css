@@ -1,0 +1,72 @@
+/**
+ * ========================================
+ * SALEOR STOREFRONT - DESIGN TOKENS
+ * ========================================
+ *
+ * Single source of truth for visual design. Edit this file to rebrand.
+ * Tailwind consumes these via tailwind.config.cjs (see src/styles/README.md).
+ *
+ * Color format: OKLCH (perceptually uniform, good for programmatic tweaks)
+ *
+ * @see src/styles/README.md — canonical workflow for Tailwind developers
+ */
+
+/* ============================================
+ * Light theme (only)
+ * ============================================ */
+:root {
+	/* --- Backgrounds --- */
+	--background: oklch(0.98 0.005 90); /* Page background - warm off-white */
+	--card: oklch(1 0 0); /* Cards, dropdowns, modals */
+	--popover: oklch(1 0 0);
+	--secondary: oklch(0.96 0.003 90);
+	--muted: oklch(0.94 0.003 90);
+	--accent: oklch(0.94 0.003 90);
+
+	/* --- Foregrounds (text on light surfaces) --- */
+	--foreground: oklch(0.12 0 0);
+	--card-foreground: oklch(0.12 0 0);
+	--popover-foreground: oklch(0.12 0 0);
+	--secondary-foreground: oklch(0.12 0 0);
+	--muted-foreground: oklch(0.45 0 0);
+	--accent-foreground: oklch(0.12 0 0);
+
+	/* --- Primary (CTAs, key actions) --- */
+	--primary: oklch(0.12 0 0);
+	--primary-foreground: oklch(0.98 0 0);
+
+	/* --- Semantic --- */
+	--destructive: oklch(0.55 0.2 25);
+	--destructive-foreground: oklch(0.98 0 0);
+	--success: oklch(0.55 0.15 145);
+	--success-foreground: oklch(0.98 0 0);
+
+	/* --- Interactive --- */
+	--border: oklch(0.9 0.003 90);
+	--input: oklch(0.9 0.003 90);
+	--ring: oklch(0.12 0 0);
+
+	/* --- Inverse surfaces (dark bands: bg-foreground text-background) --- */
+	--inverse: oklch(0.82 0 0);
+	--inverse-subtle: oklch(0.65 0 0);
+	--inverse-muted: oklch(0.55 0 0);
+	--border-inverse: oklch(0.28 0 0);
+
+	/* --- Layout --- */
+	--radius: 0.5rem;
+
+	/* --- Skeleton --- */
+	--skeleton-delay: 300ms;
+}
+
+/* ============================================
+ * Delayed skeleton — invisible until --skeleton-delay
+ * ============================================ */
+@keyframes skeleton-fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
